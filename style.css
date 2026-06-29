@@ -1,0 +1,827 @@
+/* ==========================================
+   1. RESET & VARIABEL UTAMA
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --bg-color: #030712;       /* Warna background gelap murni */
+    --text-main: #9ca3af;     /* Warna teks abu-abu subtitle */
+    --text-white: #ffffff;    /* Warna teks putih */
+    --accent-color: #d97706;  /* Warna orange aksen utama */
+    --accent-light: #fef3c7;  /* Warna terang untuk badge */
+    --card-bg: #111827;       /* Background dropdown */
+}
+
+/* Menggunakan display block (default) agar elemen halaman mengalir ke bawah secara natural */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. NAVBAR STYLING
+   ========================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    height: 80px; /* Mengunci tinggi navbar */
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+}
+
+.terminal-icon {
+    color: var(--accent-color);
+    margin-right: 2px;
+}
+
+.highlight-text {
+    color: var(--text-main);
+    font-weight: 400;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin: 0 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text-white);
+}
+
+/* KONTROL TEMA & DROPDOWN */
+.theme-controls {
+    display: flex;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid #1f2937;
+    color: var(--text-main);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.theme-btn.active-theme {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.theme-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background-color: #0b111e;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 1rem;
+    width: 180px;
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.dropdown-title {
+    font-size: 0.65rem;
+    color: #4b5563;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.color-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+}
+
+.color-dot.orange { background-color: #d97706; }
+.color-dot.teal { background-color: #14b8a6; }
+.color-dot.pink { background-color: #ec4899; }
+.color-dot.blue { background-color: #3b82f6; }
+.color-dot.light-orange { background-color: #f97316; }
+.color-dot.magenta { background-color: #a855f7; }
+.color-dot.purple { background-color: #6366f1; }
+
+.color-dot.active-dot::after {
+    content: "✓";
+    font-size: 10px;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* ==========================================
+   3. HERO SECTION (HALAMAN 1)
+   ========================================== */
+.hero-container {
+    /* Tinggi dikunci tepat satu layar penuh dikurangi tinggi navbar */
+    height: calc(100vh - 80px); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Konten vertikal tepat di tengah layar */
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.badge {
+    background-color: rgba(217, 119, 6, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(217, 119, 6, 0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: #f3f4f6;
+}
+
+.gradient-text {
+    color: #ffedd5;
+    background: linear-gradient(to right, #ffe1bc, #ffb366);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+}
+
+.bold-white {
+    color: var(--text-white);
+    font-weight: 600;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #b45309;
+    transform: translateY(-2px);
+}
+
+.social-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.social-btn {
+    background-color: #0f172a;
+    border: 1px solid #1e293b;
+    color: var(--text-main);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.social-btn:hover {
+    background-color: #1e293b;
+    color: var(--text-white);
+    border-color: #475569;
+}
+
+/* ==========================================
+   4. ABOUT ME SECTION (HALAMAN 2)
+   ========================================== */
+.about-section {
+    /* Jarak dorong ke bawah: 30vh (30% dari tinggi layar monitor).
+       Silakan naikkan angkanya (misal: 50vh atau 60vh) jika ingin lebih turun lagi */
+    margin-top: 30vh; 
+    
+    padding: 6rem 4rem;
+    min-height: 100vh; /* Mengunci halaman kedua agar memenuhi satu layar penuh */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+}
+
+.about-container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(217, 119, 6, 0.05); 
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(110%);
+    transition: transform 0.5s ease;
+}
+
+.about-image-wrapper:hover .about-image {
+    transform: scale(1.03);
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.about-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-white);
+    letter-spacing: -0.02em;
+}
+
+.about-text {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.feature-card {
+    background-color: #0b111e;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.feature-card:hover {
+    border-color: rgba(217, 119, 6, 0.4);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    background-color: rgba(217, 119, 6, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 0.25rem;
+}
+
+.feature-desc {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* ==========================================
+   5. RESPONSIVE LAYOUT (MOBILE FRIENDLY)
+   ========================================== */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 1.5rem 1.5rem;
+    }
+    .nav-links {
+        display: none;
+    }
+    .hero-container {
+        height: auto;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .hero-actions {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .about-section {
+        margin-top: 10vh;
+        padding: 4rem 1.5rem;
+    }
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .about-image-wrapper {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+/* ==========================================
+   6. SKILLS SECTION (HALAMAN 3)
+   ========================================== */
+.skills-section {
+    /* Jarak dorong ke bawah sebesar 30vh agar terpisah sempurna dari halaman About */
+    margin-top: 30vh; 
+    
+    padding: 6rem 4rem;
+    min-height: 100vh; /* Mengunci halaman agar memenuhi satu layar penuh */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+}
+
+.skills-container {
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+/* Header Text */
+.skills-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.skills-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-white);
+    letter-spacing: -0.02em;
+}
+
+.skills-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Grid Susunan Kartu */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Membagi 3 kolom sama rata */
+    gap: 2rem;
+}
+
+/* Styling Kartu Per Kategori */
+.skills-card {
+    background-color: #0b111e; /* Warna gelap matching dengan tema */
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skills-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(217, 119, 6, 0.4); /* Efek highlight oranye saat hover */
+}
+
+.skills-card .card-icon {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    background-color: rgba(217, 119, 6, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.skills-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 0.75rem;
+}
+
+.skills-card p {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+/* Kumpulan Tag Teknologi (Pills) */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto; /* Memaksa tag selalu berada di paling bawah kartu */
+}
+
+.tech-tags span {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    color: #e5e7eb;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.tech-tags span:hover {
+    background-color: rgba(217, 119, 6, 0.1);
+    border-color: var(--accent-color);
+    color: var(--text-white);
+}
+
+/* ==========================================
+   RESPONSIVE SKILLS (LAYAR HP/TABLET)
+   ========================================== */
+@media (max-width: 992px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 Kolom pada tablet */
+    }
+}
+
+@media (max-width: 640px) {
+    .skills-section {
+        margin-top: 10vh;
+        padding: 4rem 1.5rem;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr; /* 1 Kolom vertikal penuh pada HP */
+        gap: 1.5rem;
+    }
+    .skills-card {
+        padding: 2rem 1.5rem;
+    }
+}
+/* ==========================================
+   7. PROJECTS SECTION (HALAMAN 4)
+   ========================================== */
+.projects-section {
+    margin-top: 30vh; /* Jarak pisah dari halaman Skills */
+    padding: 6rem 4rem;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+.projects-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.projects-header {
+    text-align: center;
+}
+
+.projects-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 1rem;
+}
+
+.projects-subtitle {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Grid System */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Card Styling */
+.project-card {
+    background-color: #0b111e;
+    border: 1px solid #1f2937;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(217, 119, 6, 0.4);
+}
+
+/* Image Wrapper */
+.project-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background-color:  #111827;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+/* Info Inside Card */
+.project-info {
+    padding: 1.5rem;
+}
+
+.project-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.project-tags span {
+    font-size: 0.75rem;
+    background-color: rgba(217, 119, 6, 0.1);
+    color: var(--accent-color);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.project-info h3 {
+    color: var(--text-white);
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-info p {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Membatasi teks hanya 3 baris */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Action Buttons */
+.project-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.link-btn {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.link-btn.primary {
+    background-color: var(--accent-color);
+    color: var(--text-white);
+}
+
+.link-btn.primary:hover {
+    background-color: #b45309;
+}
+
+.link-btn.secondary {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid #1f2937;
+}
+
+.link-btn.secondary:hover {
+    color: var(--text-white);
+    background-color: #1f2937;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .projects-section {
+        margin-top: 10vh;
+        padding: 4rem 1.5rem;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================
+   8. CONTACT SECTION (HALAMAN 5) - UPDATED
+   ========================================== */
+.contact-section {
+    margin-top: 25vh; /* Jarak pisah proporsional dari halaman sebelumnya */
+    padding: 4rem 4rem 2rem 4rem;
+    min-height: auto; /* Mengikuti panjang konten agar pas dan padat */
+    background-color: var(--bg-color);
+}
+
+.contact-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.contact-header {
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.contact-subtitle {
+    color: var(--text-main);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Susunan Grid 3 Kolom Sejajar */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Desain Kartu Kontak Baru */
+.contact-card-box {
+    background-color: #0b111e;
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Membuat isi konten rata tengah */
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-card-box:hover {
+    transform: translateY(-5px);
+    border-color: rgba(217, 119, 6, 0.4);
+}
+
+/* Lingkaran Pembungkus Ikon */
+.contact-icon-wrapper {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    background-color: rgba(217, 119, 6, 0.1);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%; /* Membuat ikon berbentuk bulat sempurna */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.contact-card-box h3 {
+    color: var(--text-white);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.contact-card-box p {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    word-break: break-all; /* Mencegah teks email meluap di layar kecil */
+}
+
+/* Footer di Paling Bawah */
+.contact-footer {
+    text-align: center;
+    border-top: 1px solid #1f2937;
+    padding-top: 2rem;
+    margin-top: 2rem;
+}
+
+.contact-footer p {
+    font-size: 0.8rem;
+    color: #4b5563;
+}
+
+/* Responsive Setup untuk HP */
+@media (max-width: 768px) {
+    .contact-section {
+        margin-top: 10vh;
+        padding: 4rem 1.5rem 2rem 1.5rem;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr; /* Berubah jadi susunan vertikal ke bawah di HP */
+        gap: 1.5rem;
+    }
+    
+    .contact-card-box {
+        padding: 2rem 1.25rem;
+    }
+}
